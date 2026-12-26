@@ -10,19 +10,19 @@ Allow lists control which IP addresses can access restricted information. When s
 
 First, I assigned the file name `allow_list.txt` to a variable called `import_file`. Then I created `remove_list`, which holds the four IP addresses that are no longer allowed to access restricted information. I printed both variables to confirm they were set correctly.
 
-![Assigning import_file and remove_list](Screenshot%202026-11-04%20at%2011.36.09%E2%80%AFPM.png)
+![Assigning import_file and remove_list](step1-setup.png)
 
 ## Step 2: Read the allow list
 
 Next, I opened the file using a `with` statement and the `"r"` parameter, which opens it in read mode. The `with` statement also closes the file automatically. I used `.read()` to store the contents as a string in `ip_addresses` and displayed it.
 
-![Reading the allow list file](Screenshot%202026-11-04%20at%2011.41.16%E2%80%AFPM.png)
+![Reading the allow list file](step2-read-file.png)
 
 ## Step 3: Convert the string into a list
 
 `.read()` returns one long string, which makes it hard to remove a single IP address. I used `.split()` to turn the string into a list, then used a `for` loop to print each element on its own line.
 
-![Splitting the string and looping through it](Screenshot%202026-11-04%20at%2011.53.00%E2%80%AFPM.png)
+![Splitting the string and looping through it](step3-split-list.png)
 
 ## Step 4: Check each IP address against the remove list
 
@@ -30,13 +30,13 @@ I built a `for` loop with an `if` statement that checks if each `element` is in 
 
 None of the four addresses were in the file at this point, so the list came out unchanged. That also hid a mistake in my code. I wrote `ip_addresses = ip_addresses.remove(element)`, but `.remove()` changes the list directly and returns `None`. If there had been a match, my list would have been replaced with `None`. I corrected this in the next step.
 
-![Loop and conditional that check the remove list](Screenshot%202026-11-04%20at%2011.57.11%E2%80%AFPM.png)
+![Loop and conditional that check the remove list](step4-check-remove-list.png)
 
 ## Step 5: Write the updated list back to the file
 
 I corrected the line to `ip_addresses.remove(element)`. After the loop, I used `" ".join()` to convert the list back into a string, since `.write()` needs a string. I then opened the file with the `"w"` parameter to overwrite the old contents, and read it again to check the result. None of the four addresses from `remove_list` appear in the output.
 
-![Rewriting the file and displaying the updated contents](Screenshot%202026-11-05%20at%2012.54.19%E2%80%AFAM.png)
+![Rewriting the file and displaying the updated contents](step5-write-file.png)
 
 ## Step 6: Start the function
 
@@ -44,7 +44,7 @@ Lastly, I defined a function called `update_file` with two parameters, `import_f
 
 In this screenshot, the function only covers the first step, which is reading the file. The remove and write steps from Step 5 still had to be added inside it. The addresses in the output also run together because the file had been written without a space between them, which is why the space in `" ".join()` matters.
 
-![Defining and calling the update_file function](Screenshot%202026-11-05%20at%201.22.26%E2%80%AFAM.png)
+![Defining and calling the update_file function](step6-function.png)
 
 ## Final code
 
